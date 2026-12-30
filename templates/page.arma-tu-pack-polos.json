@@ -1,0 +1,12 @@
+{
+  "sections": {
+    "main": {
+      "type": "arma-tu-pack",
+      "settings": {
+        "heading": "Arma tu pack de Polos",
+        "collection": ""
+      }
+    }
+  },
+  "order": ["main"]
+}
