@@ -4,7 +4,7 @@
       "type": "arma-tu-pack",
       "settings": {
         "heading": "Arma tu pack de Calzones",
-        "collection": ""
+        "collections": ["womens-underwear-calzones"]
       }
     }
   },

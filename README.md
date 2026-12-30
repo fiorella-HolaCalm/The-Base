@@ -14,7 +14,7 @@ La clienta combina productos de una colección y recibe descuento por cantidad (
 
 1. Duplicar el tema publicado y subir los archivos a la copia.
 2. Crear tres páginas (Calzones, Tops, Polos) y asignarles las plantillas `arma-tu-pack-calzones`, `arma-tu-pack-tops` y `arma-tu-pack-polos`.
-3. En el editor del tema, elegir la colección de cada pack. La de Polos debe incluir hombre y mujer. La sección muestra hasta 50 productos.
+3. En el editor del tema, elegir las colecciones de cada pack (Polos usa la de mujer y la de hombre).
 4. Crear en Shopify, por cada colección, dos descuentos automáticos de "importe de descuento en productos" con cantidad mínima de artículos: 3 unidades 15% y 5 unidades 20%. Shopify aplica el mayor.
 
 La sección solo muestra el precio estimado. El descuento real lo aplican los descuentos automáticos, así que cantidades y porcentajes deben coincidir con los de la sección.

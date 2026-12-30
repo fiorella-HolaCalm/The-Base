@@ -4,7 +4,7 @@
   de Shopify sobre la misma colección (mismas cantidades y porcentajes).
 {% endcomment %}
 {%- liquid
-  assign col = section.settings.collection
+  assign cols = section.settings.collections
   assign t1q = section.settings.tier1_qty
   assign t1p = section.settings.tier1_pct
   assign t2q = section.settings.tier2_qty
@@ -49,10 +49,11 @@
     </ul>
   </header>
 
-  {%- if col == blank or col.products_count == 0 -%}
+  {%- if cols == blank -%}
     <p class="atp__empty">{{ section.settings.txt_no_collection | escape }}</p>
   {%- else -%}
     <ul class="atp__grid">
+      {%- for col in cols -%}
       {%- for product in col.products limit: 50 -%}
         {%- unless product.available -%}{%- continue -%}{%- endunless -%}
         {%- assign first = product.selected_or_first_available_variant -%}
@@ -93,6 +94,7 @@
           </div>
         </li>
       {%- endfor -%}
+      {%- endfor -%}
     </ul>
   {%- endif -%}
 
@@ -125,7 +127,7 @@
   "name": "Arma tu pack",
   "tag": "div",
   "settings": [
-    { "type": "collection", "id": "collection", "label": "Colección del pack" },
+    { "type": "collection_list", "id": "collections", "label": "Colecciones del pack", "limit": 4 },
     { "type": "text", "id": "heading", "label": "Título", "default": "Arma tu pack" },
     { "type": "richtext", "id": "subheading", "label": "Texto", "default": "<p>Combina modelos, colores y tallas como quieras. Mientras más llevas, más ahorras.</p>" },
     { "type": "header", "content": "Descuentos (deben coincidir con los descuentos automáticos de Shopify)" },

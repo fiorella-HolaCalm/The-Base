@@ -4,7 +4,7 @@
       "type": "arma-tu-pack",
       "settings": {
         "heading": "Arma tu pack de Polos",
-        "collection": ""
+        "collections": ["womens-loungewear-polos", "mens-loungewear-polos"]
       }
     }
   },
