@@ -9,6 +9,8 @@
   assign t1p = section.settings.tier1_pct
   assign t2q = section.settings.tier2_qty
   assign t2p = section.settings.tier2_pct
+  assign t3q = section.settings.tier3_qty
+  assign t3p = section.settings.tier3_pct
 -%}
 <style>
   #atp-{{ section.id }} {
@@ -23,7 +25,7 @@
 {{ 'arma-tu-pack.css' | asset_url | stylesheet_tag }}
 
 <section id="atp-{{ section.id }}" class="atp" data-atp
-  data-tiers='[{"q":{{ t1q }},"p":{{ t1p }}},{"q":{{ t2q }},"p":{{ t2p }}}]'
+  data-tiers='[{"q":{{ t1q }},"p":{{ t1p }}},{"q":{{ t2q }},"p":{{ t2p }}},{"q":{{ t3q }},"p":{{ t3p }}}]'
   data-money-format="{{ shop.money_format | escape }}"
   data-cart-add="{{ routes.cart_add_url }}"
   data-after-add="{{ section.settings.after_add }}"
@@ -46,6 +48,7 @@
     <ul class="atp__tiers">
       <li><strong>{{ t1q }}+</strong> {{ section.settings.txt_units | escape }} <span>{{ t1p }}% OFF</span></li>
       <li><strong>{{ t2q }}+</strong> {{ section.settings.txt_units | escape }} <span>{{ t2p }}% OFF</span></li>
+      <li><strong>{{ t3q }}+</strong> {{ section.settings.txt_units | escape }} <span>{{ t3p }}% OFF</span></li>
     </ul>
   </header>
 
@@ -102,9 +105,10 @@
     <div class="atp-bar__inner">
       <div class="atp-bar__progress">
         <p class="atp-bar__msg" data-atp-msg aria-live="polite">{{ section.settings.txt_empty | escape }}</p>
-        <div class="atp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="{{ t2q }}" aria-valuenow="0" data-atp-meter>
+        <div class="atp-meter" role="progressbar" aria-valuemin="0" aria-valuemax="{{ t3q }}" aria-valuenow="0" data-atp-meter>
           <span data-atp-fill></span>
-          <i style="left:{{ t1q | times: 100 | divided_by: t2q }}%"></i>
+          <i style="left:{{ t1q | times: 100 | divided_by: t3q }}%"></i>
+          <i style="left:{{ t2q | times: 100 | divided_by: t3q }}%"></i>
         </div>
       </div>
       <ul class="atp-bar__items" data-atp-items></ul>
@@ -131,10 +135,12 @@
     { "type": "text", "id": "heading", "label": "Título", "default": "Arma tu pack" },
     { "type": "richtext", "id": "subheading", "label": "Texto", "default": "<p>Combina modelos, colores y tallas como quieras. Mientras más llevas, más ahorras.</p>" },
     { "type": "header", "content": "Descuentos (deben coincidir con los descuentos automáticos de Shopify)" },
-    { "type": "range", "id": "tier1_qty", "label": "Nivel 1: unidades", "min": 2, "max": 10, "step": 1, "default": 3 },
-    { "type": "range", "id": "tier1_pct", "label": "Nivel 1: % de descuento", "min": 5, "max": 50, "step": 1, "default": 15 },
-    { "type": "range", "id": "tier2_qty", "label": "Nivel 2: unidades", "min": 3, "max": 12, "step": 1, "default": 5 },
-    { "type": "range", "id": "tier2_pct", "label": "Nivel 2: % de descuento", "min": 5, "max": 60, "step": 1, "default": 20 },
+    { "type": "range", "id": "tier1_qty", "label": "Nivel 1: unidades", "min": 2, "max": 12, "step": 1, "default": 2 },
+    { "type": "range", "id": "tier1_pct", "label": "Nivel 1: % de descuento", "min": 5, "max": 60, "step": 1, "default": 10 },
+    { "type": "range", "id": "tier2_qty", "label": "Nivel 2: unidades", "min": 2, "max": 12, "step": 1, "default": 3 },
+    { "type": "range", "id": "tier2_pct", "label": "Nivel 2: % de descuento", "min": 5, "max": 60, "step": 1, "default": 15 },
+    { "type": "range", "id": "tier3_qty", "label": "Nivel 3: unidades", "min": 2, "max": 12, "step": 1, "default": 5 },
+    { "type": "range", "id": "tier3_pct", "label": "Nivel 3: % de descuento", "min": 5, "max": 60, "step": 1, "default": 20 },
     { "type": "select", "id": "after_add", "label": "Después de agregar", "default": "cart", "options": [
       { "value": "cart", "label": "Ir al carrito" },
       { "value": "stay", "label": "Quedarse en la página" }

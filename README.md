@@ -1,6 +1,6 @@
 # The Base: sección "Arma tu pack"
 
-La clienta combina productos de una colección y recibe descuento por cantidad (3+ unidades 15%, 5+ unidades 20%).
+La clienta combina productos de una colección y recibe descuento por cantidad (2+ unidades 10%, 3+ unidades 15%, 5+ unidades 20%).
 
 ## Archivos
 
@@ -15,6 +15,6 @@ La clienta combina productos de una colección y recibe descuento por cantidad (
 1. Duplicar el tema publicado y subir los archivos a la copia.
 2. Crear tres páginas (Calzones, Tops, Polos) y asignarles las plantillas `arma-tu-pack-calzones`, `arma-tu-pack-tops` y `arma-tu-pack-polos`.
 3. En el editor del tema, elegir las colecciones de cada pack (Polos usa la de mujer y la de hombre).
-4. Crear en Shopify, por cada colección, dos descuentos automáticos de "importe de descuento en productos" con cantidad mínima de artículos: 3 unidades 15% y 5 unidades 20%. Shopify aplica el mayor.
+4. Crear en Shopify, por cada colección, tres descuentos automáticos de "importe de descuento en productos" con cantidad mínima de artículos: 2 unidades 10%, 3 unidades 15% y 5 unidades 20%. Shopify aplica el mayor.
 
 La sección solo muestra el precio estimado. El descuento real lo aplican los descuentos automáticos, así que cantidades y porcentajes deben coincidir con los de la sección.
